@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 160" width="1200" height="160" role="img" aria-label="The seven cars in the garage, rolling past: Solenne, Corvine, Halberd, Ivoire, Nocturne, Ferrous, Calder.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c0a07"/>
+      <stop offset="1" stop-color="#050403"/>
+    </linearGradient>
+    <linearGradient id="fadeL" x1="0" x2="1">
+      <stop offset="0" stop-color="#070605"/>
+      <stop offset="1" stop-color="#070605" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.28"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <g id="body">
+      <path d="M6 48 C8 40 22 36 44 35 L80 31 C96 21 120 17 140 18 C160 19 178 25 194 30 L211 34 C218 36 220 42 218 47 L214 51 L188 51 A19 19 0 0 0 150 51 L72 51 A19 19 0 0 0 34 51 L10 51 Z"/>
+      <path d="M6 48 C8 40 22 36 44 35 L80 31 C96 21 120 17 140 18 C160 19 178 25 194 30 L211 34 C218 36 220 42 218 47 L214 51 L188 51 A19 19 0 0 0 150 51 L72 51 A19 19 0 0 0 34 51 L10 51 Z" fill="url(#sheen)"/>
+    </g>
+    <path id="glass" d="M92 31 C104 23 122 20 139 21 C154 22 167 26 177 31 Z" fill="#0b0a09"/>
+    <g id="w">
+      <circle r="14" fill="#0c0b0a" stroke="#2a2622" stroke-width="2.5"/>
+      <g class="spin"><circle r="8" fill="none" stroke="#b89a5e" stroke-width="2" stroke-dasharray="4 4"/><circle r="3" fill="#b89a5e"/></g>
+    </g>
+    <style>
+      .n { font: 400 17px Georgia, "Times New Roman", serif; letter-spacing: 4px; fill: #f1e6cf; }
+      .p { font: italic 400 13px Georgia, "Times New Roman", serif; fill: #b0925a; }
+      .track { animation: roll 28s linear infinite; }
+      @keyframes roll { from { transform: translateX(0); } to { transform: translateX(-1750px); } }
+      .spin { transform-box: fill-box; transform-origin: center; animation: spin 0.6s linear infinite; }
+      @keyframes spin { to { transform: rotate(-360deg); } }
+    </style>
+  </defs>
+  <rect width="1200" height="160" fill="url(#bg)"/>
+  <rect x="0" y="88" width="1200" height="1" fill="#3a3022"/>
+  <g class="track">
+    <g transform="translate(30 28)">
+      <ellipse cx="105" cy="74" rx="100" ry="7" fill="#000" opacity="0.55"/>
+      <use href="#body" xlink:href="#body" fill="#b59a6c"/>
+      <use href="#glass" xlink:href="#glass"/>
+      <use href="#w" xlink:href="#w" x="54" y="60"/>
+      <use href="#w" xlink:href="#w" x="164" y="60"/>
+      <text class="n" x="105" y="112" text-anchor="middle">SOLENNE</text>
+      <text class="p" x="105" y="132" text-anchor="middle">Champagne</text>
+    </g>
+    <g transform="translate(280 28)">
+      <ellipse cx="105" cy="74" rx="100" ry="7" fill="#000" opacity="0.55"/>
+      <use href="#body" xlink:href="#body" fill="#5a1218"/>
+      <use href="#glass" xlink:href="#glass"/>
+      <use href="#w" xlink:href="#w" x="54" y="60"/>
+      <use href="#w" xlink:href="#w" x="164" y="60"/>
+      <text class="n" x="105" y="112" text-anchor="middle">CORVINE</text>
+      <text class="p" x="105" y="132" text-anchor="middle">Oxblood</text>
+    </g>
+    <g transform="translate(530 28)">
+      <ellipse cx="105" cy="74" rx="100" ry="7" fill="#000" opacity="0.55"/>
+      <use href="#body" xlink:href="#body" fill="#143b2c"/>
+      <use href="#glass" xlink:href="#glass"/>
+      <use href="#w" xlink:href="#w" x="54" y="60"/>
+      <use href="#w" xlink:href="#w" x="164" y="60"/>
+      <text class="n" x="105" y="112" text-anchor="middle">HALBERD</text>
+      <text class="p" x="105" y="132" text-anchor="middle">Racing green</text>
+    </g>
+    <g transform="translate(780 28)">
+      <ellipse cx="105" cy="74" rx="100" ry="7" fill="#000" opacity="0.55"/>
+      <use href="#body" xlink:href="#body" fill="#e4dccb"/>
+      <use href="#glass" xlink:href="#glass"/>
+      <use href="#w" xlink:href="#w" x="54" y="60"/>
+      <use href="#w" xlink:href="#w" x="164" y="60"/>
+      <text class="n" x="105" y="112" text-anchor="middle">IVOIRE</text>
+      <text class="p" x="105" y="132" text-anchor="middle">Pearl ivory</text>
+    </g>
+    <g transform="translate(1030 28)">
+      <ellipse cx="105" cy="74" rx="100" ry="7" fill="#000" opacity="0.55"/>
+      <use href="#body" xlink:href="#body" fill="#16264a"/>
+      <use href="#glass" xlink:href="#glass"/>
+      <use href="#w" xlink:href="#w" x="54" y="60"/>
+      <use href="#w" xlink:href="#w" x="164" y="60"/>
+      <text class="n" x="105" y="112" text-anchor="middle">NOCTURNE</text>
+      <text class="p" x="105" y="132" text-anchor="middle">Midnight blue</text>
+    </g>
+    <g transform="translate(1280 28)">
+      <ellipse cx="105" cy="74" rx="100" ry="7" fill="#000" opacity="0.55"/>
+      <use href="#body" xlink:href="#body" fill="#2f3034"/>
+      <use href="#glass" xlink:href="#glass"/>
+      <use href="#w" xlink:href="#w" x="54" y="60"/>
+      <use href="#w" xlink:href="#w" x="164" y="60"/>
+      <text class="n" x="105" y="112" text-anchor="middle">FERROUS</text>
+      <text class="p" x="105" y="132" text-anchor="middle">Satin graphite</text>
+    </g>
+    <g transform="translate(1530 28)">
+      <ellipse cx="105" cy="74" rx="100" ry="7" fill="#000" opacity="0.55"/>
+      <use href="#body" xlink:href="#body" fill="#7a4426"/>
+      <use href="#glass" xlink:href="#glass"/>
+      <use href="#w" xlink:href="#w" x="54" y="60"/>
+      <use href="#w" xlink:href="#w" x="164" y="60"/>
+      <text class="n" x="105" y="112" text-anchor="middle">CALDER</text>
+      <text class="p" x="105" y="132" text-anchor="middle">Copper</text>
+    </g>
+    <g transform="translate(1780 28)">
+      <ellipse cx="105" cy="74" rx="100" ry="7" fill="#000" opacity="0.55"/>
+      <use href="#body" xlink:href="#body" fill="#b59a6c"/>
+      <use href="#glass" xlink:href="#glass"/>
+      <use href="#w" xlink:href="#w" x="54" y="60"/>
+      <use href="#w" xlink:href="#w" x="164" y="60"/>
+      <text class="n" x="105" y="112" text-anchor="middle">SOLENNE</text>
+      <text class="p" x="105" y="132" text-anchor="middle">Champagne</text>
+    </g>
+    <g transform="translate(2030 28)">
+      <ellipse cx="105" cy="74" rx="100" ry="7" fill="#000" opacity="0.55"/>
+      <use href="#body" xlink:href="#body" fill="#5a1218"/>
+      <use href="#glass" xlink:href="#glass"/>
+      <use href="#w" xlink:href="#w" x="54" y="60"/>
+      <use href="#w" xlink:href="#w" x="164" y="60"/>
+      <text class="n" x="105" y="112" text-anchor="middle">CORVINE</text>
+      <text class="p" x="105" y="132" text-anchor="middle">Oxblood</text>
+    </g>
+    <g transform="translate(2280 28)">
+      <ellipse cx="105" cy="74" rx="100" ry="7" fill="#000" opacity="0.55"/>
+      <use href="#body" xlink:href="#body" fill="#143b2c"/>
+      <use href="#glass" xlink:href="#glass"/>
+      <use href="#w" xlink:href="#w" x="54" y="60"/>
+      <use href="#w" xlink:href="#w" x="164" y="60"/>
+      <text class="n" x="105" y="112" text-anchor="middle">HALBERD</text>
+      <text class="p" x="105" y="132" text-anchor="middle">Racing green</text>
+    </g>
+    <g transform="translate(2530 28)">
+      <ellipse cx="105" cy="74" rx="100" ry="7" fill="#000" opacity="0.55"/>
+      <use href="#body" xlink:href="#body" fill="#e4dccb"/>
+      <use href="#glass" xlink:href="#glass"/>
+      <use href="#w" xlink:href="#w" x="54" y="60"/>
+      <use href="#w" xlink:href="#w" x="164" y="60"/>
+      <text class="n" x="105" y="112" text-anchor="middle">IVOIRE</text>
+      <text class="p" x="105" y="132" text-anchor="middle">Pearl ivory</text>
+    </g>
+    <g transform="translate(2780 28)">
+      <ellipse cx="105" cy="74" rx="100" ry="7" fill="#000" opacity="0.55"/>
+      <use href="#body" xlink:href="#body" fill="#16264a"/>
+      <use href="#glass" xlink:href="#glass"/>
+      <use href="#w" xlink:href="#w" x="54" y="60"/>
+      <use href="#w" xlink:href="#w" x="164" y="60"/>
+      <text class="n" x="105" y="112" text-anchor="middle">NOCTURNE</text>
+      <text class="p" x="105" y="132" text-anchor="middle">Midnight blue</text>
+    </g>
+    <g transform="translate(3030 28)">
+      <ellipse cx="105" cy="74" rx="100" ry="7" fill="#000" opacity="0.55"/>
+      <use href="#body" xlink:href="#body" fill="#2f3034"/>
+      <use href="#glass" xlink:href="#glass"/>
+      <use href="#w" xlink:href="#w" x="54" y="60"/>
+      <use href="#w" xlink:href="#w" x="164" y="60"/>
+      <text class="n" x="105" y="112" text-anchor="middle">FERROUS</text>
+      <text class="p" x="105" y="132" text-anchor="middle">Satin graphite</text>
+    </g>
+    <g transform="translate(3280 28)">
+      <ellipse cx="105" cy="74" rx="100" ry="7" fill="#000" opacity="0.55"/>
+      <use href="#body" xlink:href="#body" fill="#7a4426"/>
+      <use href="#glass" xlink:href="#glass"/>
+      <use href="#w" xlink:href="#w" x="54" y="60"/>
+      <use href="#w" xlink:href="#w" x="164" y="60"/>
+      <text class="n" x="105" y="112" text-anchor="middle">CALDER</text>
+      <text class="p" x="105" y="132" text-anchor="middle">Copper</text>
+    </g>
+  </g>
+  <rect width="140" height="160" fill="url(#fadeL)"/>
+  <rect x="1060" width="140" height="160" fill="url(#fadeL)" transform="matrix(-1 0 0 1 2260 0)"/>
+</svg>
