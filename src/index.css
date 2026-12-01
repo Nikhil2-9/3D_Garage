@@ -1,0 +1,324 @@
+@import "tailwindcss";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource-variable/inter-tight/wght.css";
+
+/* Brass Atelier: warm charcoal, cream ink, one brass accent */
+@theme {
+  --color-bg: #14110f;
+  --color-bg-deep: #0e0c0a;
+  --color-ink: #ede6da;
+  --color-ink-muted: #a89c8c;
+  --color-brass: #c9a45c;
+  --color-brass-bright: #e0c084;
+  --color-line: rgb(237 230 218 / 0.14);
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --t-fast: 160ms;
+  --t-base: 260ms;
+  --t-slow: 420ms;
+  --t-hero: 900ms;
+  --e-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --e-in: cubic-bezier(0.64, 0, 0.78, 0);
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-bg-deep);
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg-deep);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-brass);
+  color: var(--color-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brass-bright);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+/* scrims keep text readable over the 3D scene */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity var(--t-slow) var(--e-out);
+}
+.scrim-garage {
+  background:
+    linear-gradient(180deg, rgb(14 12 10 / 0.7) 0%, transparent 16%),
+    linear-gradient(90deg, rgb(14 12 10 / 0.86) 0%, rgb(14 12 10 / 0.5) 30%, transparent 55%);
+}
+.scrim-car {
+  background:
+    linear-gradient(180deg, rgb(14 12 10 / 0.7) 0%, transparent 16%),
+    linear-gradient(20deg, rgb(14 12 10 / 0.88) 0%, rgb(14 12 10 / 0.35) 38%, transparent 60%);
+}
+@media (max-width: 767px) {
+  .scrim-garage,
+  .scrim-car {
+    background:
+      linear-gradient(180deg, rgb(14 12 10 / 0.75) 0%, transparent 14%),
+      linear-gradient(0deg, rgb(14 12 10 / 0.95) 0%, rgb(14 12 10 / 0.75) 34%, transparent 58%);
+  }
+}
+
+/* the scroll track lets clicks through to the car; only real controls catch them */
+.track {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+.track a,
+.track button,
+.track input,
+.track select,
+.track label,
+.track textarea {
+  pointer-events: auto;
+}
+
+/* overlay panels: fixed, one visible at a time */
+.panel {
+  position: fixed;
+  z-index: 3;
+  left: clamp(20px, 6vw, 104px);
+  top: 50%;
+  width: min(440px, calc(100vw - 40px));
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, calc(-50% + 18px), 0);
+  transition:
+    opacity var(--t-slow) var(--e-in),
+    transform var(--t-slow) var(--e-in),
+    visibility 0s linear var(--t-slow);
+}
+.panel[data-active="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, -50%, 0);
+  transition:
+    opacity var(--t-slow) var(--e-out) 80ms,
+    transform var(--t-slow) var(--e-out) 80ms,
+    visibility 0s;
+}
+.panel-low {
+  top: auto;
+  bottom: clamp(28px, 8vh, 88px);
+  transform: translate3d(0, 18px, 0);
+}
+.panel-low[data-active="true"] {
+  transform: none;
+}
+@media (max-width: 767px) {
+  .panel,
+  .panel-low {
+    top: auto;
+    bottom: 22px;
+    left: 20px;
+    transform: translate3d(0, 18px, 0);
+  }
+  .panel[data-active="true"],
+  .panel-low[data-active="true"] {
+    transform: none;
+  }
+}
+
+/* the one text reveal: the car name wipes up from a mask */
+.reveal-name {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(0.25em);
+  transition:
+    clip-path var(--t-slow) var(--e-in),
+    transform var(--t-slow) var(--e-in);
+}
+[data-active="true"] .reveal-name {
+  clip-path: inset(0 0 -10% 0);
+  transform: none;
+  transition:
+    clip-path 700ms var(--e-out) 140ms,
+    transform 700ms var(--e-out) 140ms;
+}
+
+.btn-brass {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 48px;
+  padding: 0 1.4rem;
+  border: 1px solid rgb(201 164 92 / 0.7);
+  color: var(--color-brass-bright);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: rgb(20 17 15 / 0.35);
+  transition:
+    background-color var(--t-base) var(--e-out),
+    color var(--t-base) var(--e-out),
+    border-color var(--t-base) var(--e-out);
+}
+.btn-brass:hover {
+  background: var(--color-brass);
+  border-color: var(--color-brass);
+  color: var(--color-bg);
+}
+.btn-brass .arrow {
+  transition: transform var(--t-base) var(--e-out);
+}
+.btn-brass:hover .arrow {
+  transform: translateX(4px);
+}
+
+.btn-quiet {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  transition: color var(--t-fast) var(--e-out);
+}
+.btn-quiet:hover {
+  color: var(--color-ink);
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+/* preloader */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: var(--color-bg-deep);
+  transition:
+    opacity 700ms var(--e-out),
+    visibility 0s linear 700ms;
+}
+.preloader[data-leaving="true"] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.intro {
+  position: fixed;
+  z-index: 3;
+  left: clamp(20px, 6vw, 104px);
+  bottom: clamp(36px, 12vh, 120px);
+  max-width: 640px;
+  transition:
+    opacity var(--t-slow) var(--e-out),
+    transform var(--t-slow) var(--e-out),
+    visibility 0s;
+}
+.intro[data-active="false"] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-16px);
+  transition:
+    opacity var(--t-base) var(--e-in),
+    transform var(--t-base) var(--e-in),
+    visibility 0s linear var(--t-base);
+}
+.intro .line {
+  display: block;
+  opacity: 0;
+  transform: translateY(24px);
+}
+.is-ready .intro .line {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--t-hero) var(--e-out),
+    transform var(--t-hero) var(--e-out);
+}
+.is-ready .intro .line:nth-child(2) {
+  transition-delay: 90ms;
+}
+.is-ready .intro .line:nth-child(3) {
+  transition-delay: 180ms;
+}
+
+.scroll-cue::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 44px;
+  margin-top: 12px;
+  background: linear-gradient(var(--color-brass), transparent);
+  animation: cue 2.2s var(--e-out) infinite;
+  transform-origin: top;
+}
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+  }
+  60% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+.field {
+  width: 100%;
+  height: 52px;
+  padding: 0 1rem;
+  background: rgb(237 230 218 / 0.04);
+  border: 1px solid var(--color-line);
+  color: var(--color-ink);
+  font-size: 15px;
+  transition: border-color var(--t-fast) var(--e-out);
+}
+.field:focus {
+  border-color: var(--color-brass);
+  outline: none;
+}
+select.field {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-brass) 50%),
+    linear-gradient(135deg, var(--color-brass) 50%, transparent 50%);
+  background-position:
+    calc(100% - 22px) 50%,
+    calc(100% - 16px) 50%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
